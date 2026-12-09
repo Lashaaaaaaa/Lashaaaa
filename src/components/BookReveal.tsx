@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import { onScrollTick } from '../lib/scroll'
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
@@ -132,7 +132,7 @@ export default function BookReveal() {
           <div className="book-popup" ref={bookWrapRef}>
             <img
               ref={popupRef}
-              src="/photos/avanthi-book.png"
+              src="/Lashaaaa/photos/avanthi-book.png"
               alt="Pop-up book of Avanthi Institute of Engineering & Technology"
               className="book-popup__img"
               decoding="async"

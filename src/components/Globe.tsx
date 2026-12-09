@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import type { MutableRefObject } from 'react'
 import * as THREE from 'three'
 import { PLACE } from '../data/content'
@@ -85,7 +85,7 @@ export default function Globe({ progress }: Props) {
         return
       }
       const earthImg = new Image()
-      earthImg.src = '/textures/earth_atmos_2048.jpg'
+      earthImg.src = '/Lashaaaa/textures/earth_atmos_2048.jpg'
       let viewW = wrap.clientWidth || 1
       let viewH = wrap.clientHeight || 1
       let dpr = Math.min(window.devicePixelRatio || 1, 1.75)
@@ -228,7 +228,7 @@ export default function Globe({ progress }: Props) {
     const loader = new THREE.TextureLoader()
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
 
-    const earthMap = loader.load('/textures/earth_atmos_2048.jpg', (texture) => {
+    const earthMap = loader.load('/Lashaaaa/textures/earth_atmos_2048.jpg', (texture) => {
       texture.anisotropy = anisotropy
       texture.generateMipmaps = true
       texture.minFilter = THREE.LinearMipmapLinearFilter

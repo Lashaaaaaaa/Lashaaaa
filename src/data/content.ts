@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Everything personal lives here — edit this one file to make the site yours.
  * Swap the photos in /public/photos (keep the file names, or change src paths below).
  */
@@ -27,84 +27,84 @@ export type Photo = {
 
 export const photos: Record<string, Photo> = {
   campus: {
-    src: '/photos/campus.jpg',
+    src: '/Lashaaaa/photos/campus.jpg',
     alt: 'Our first photo together',
     caption: 'our first one',
     tag: 'where / 01',
     note: 'My first Private Image 😅',
   },
   chai: {
-    src: '/photos/chai.jpg',
+    src: '/Lashaaaa/photos/chai.jpg',
     alt: 'Illustration surrounded by blue butterflies',
     caption: 'Ala Modalaindi',
     tag: 'where / 02',
     note: 'Ala ee photo tho Modalaindi mana story edo try chesa netho matladadniki 😉',
   },
   road: {
-    src: '/photos/road.jpg',
+    src: '/Lashaaaa/photos/road.jpg',
     alt: 'Walking hand in hand on the beach at sunset',
     caption: 'the dream : you and beach 🌊',
     tag: 'journey / 03',
     note: 'Neither of us was in a hurry. That was the whole point.',
   },
   streetNight: {
-    src: '/photos/street-night.jpg',
+    src: '/Lashaaaa/photos/street-night.jpg',
     alt: 'Inside the 9618 bus',
     caption: 'ala 9618 bus loo',
     tag: 'journey / 02',
     note: 'Nothing happened that night. That is exactly why I remember it.',
   },
   rainWindow: {
-    src: '/photos/rain-window.jpg',
+    src: '/Lashaaaa/photos/rain-window.jpg',
     alt: 'Illustrated portrait of the two of us',
     caption: 'my special one',
     tag: 'journey / 04',
     note: 'You said the rain sounded like a song. I have heard that song about forty times since.',
   },
   earphones: {
-    src: '/photos/earphones.jpg',
+    src: '/Lashaaaa/photos/earphones.jpg',
     alt: 'Portrait in a lavender top',
     caption: 'picchidhana',
     tag: 'archive / 01',
     note: 'ne mundhu birthday ki naku dorikindhi',
   },
   rose: {
-    src: '/photos/rose.jpg',
+    src: '/Lashaaaa/photos/rose.jpg',
     alt: 'Eyes illustration with a pink flower',
     caption: '👀',
     tag: 'archive / 02',
     note: '👀',
   },
   shore: {
-    src: '/photos/shore.jpg',
+    src: '/Lashaaaa/photos/shore.jpg',
     alt: 'Classroom moment',
     caption: 'you, not looking at me',
     tag: 'archive / 03',
     note: 'The moment before you turned around. I think about this frame a lot.',
   },
   fair: {
-    src: '/photos/fair.jpg',
+    src: '/Lashaaaa/photos/fair.jpg',
     alt: 'Offering a red flower',
     caption: 'flowers',
     tag: 'archive / 04',
     note: 'rojuku oo flower nuv tesukokapoyina nenu istha 😊',
   },
   bangles: {
-    src: '/photos/bangles.jpg',
+    src: '/Lashaaaa/photos/bangles.jpg',
     alt: 'Smiling with a pink flower in her hair',
     caption: 'nenu icchina flower eee',
     tag: 'archive / 05',
     note: '💮🌸',
   },
   glow: {
-    src: '/photos/glow.jpg',
+    src: '/Lashaaaa/photos/glow.jpg',
     alt: 'Holding hands by the ocean',
     caption: '🫠',
     tag: 'archive / 06',
     note: '🎶 Gaallo telinattunde.. gunde pelinattunde\nTene pattu meeda rraayi\npetti kottinattunde',
   },
   cake: {
-    src: '/photos/cake.jpg',
+    src: '/Lashaaaa/photos/cake.jpg',
     alt: 'Smiling by the ocean waves',
     caption: 'make a wish',
     tag: 'today / 01',
