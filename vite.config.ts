@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react'
 const previewHost = process.env.PREVIEW_HOST
 
 export default defineConfig({
+  base: '/Lashaaaa/',
   plugins: [react()],
   server: {
     host: true,
