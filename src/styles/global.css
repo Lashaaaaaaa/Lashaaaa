@@ -1,0 +1,344 @@
+/* ============================================================
+   Base tokens, type, quiet utilities
+   ============================================================ */
+
+@font-face {
+  font-family: 'Ningst Cute';
+  src: url('/fonts/NingstCute.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3ebdf;
+  --paper-2: #e8dcc9;
+  --paper-3: #ded0b8;
+  --ink: #171310;
+  --ink-2: #5b4d40;
+  --line: rgba(23, 19, 16, 0.14);
+  --rose: #b4523f;
+  --rose-soft: #cf8266;
+  --gold: #a97f4d;
+  --void: #05060b;
+
+  --serif: 'Ningst Cute', 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Ningst Cute', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Ningst Cute', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --noise: url('/noise.png');
+  --pad: clamp(20px, 4.6vw, 76px);
+  --maxw: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 64, 48, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(90, 64, 48, 0.28);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(90, 64, 48, 0.45);
+  background-clip: content-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+blockquote {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--rose);
+  color: #fdf6ec;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- type ---------- */
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.eyebrow > span + span {
+  position: relative;
+  padding-left: 18px;
+}
+
+.eyebrow > span + span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  backface-visibility: hidden;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* ---------- split text ---------- */
+
+.split {
+  display: inline;
+}
+
+.split__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split__char {
+  display: inline-block;
+  backface-visibility: hidden;
+  will-change: transform;
+  transform: translate3d(0, 110%, 0) rotate(4deg);
+  transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: calc(var(--i, 0) * 32ms);
+}
+
+.is-in .split__char {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* ---------- grain + cursor ---------- */
+
+/* Film grain now rides inside each section's own background (see story.css):
+   a fixed full-screen overlay was forcing a full-viewport blend every frame. */
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(180, 82, 63, 0.7);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.35s ease;
+}
+
+.butterfly-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  pointer-events: none;
+  display: block;
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+/* ---------- chapter rail ---------- */
+
+.rail {
+  position: fixed;
+  right: clamp(14px, 2vw, 30px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  color: rgba(23, 19, 16, 0.62);
+  transition: color 0.5s ease;
+}
+
+.rail--light {
+  color: rgba(245, 238, 228, 0.72);
+}
+
+.rail__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.42;
+  transition: opacity 0.45s ease;
+}
+
+.rail__item:hover,
+.rail__item.is-active {
+  opacity: 1;
+}
+
+.rail__label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.rail__item:hover .rail__label,
+.rail__item.is-active .rail__label {
+  opacity: 1;
+  transform: none;
+}
+
+.rail__dot {
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail__item.is-active .rail__dot {
+  width: 36px;
+}
+
+@media (max-width: 760px) {
+  .rail {
+    gap: 11px;
+    right: 10px;
+  }
+
+  .rail__label {
+    display: none;
+  }
+
+  .rail__dot {
+    width: 14px;
+  }
+
+  .rail__item.is-active .rail__dot {
+    width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .split__char {
+    transition-duration: 0.01ms !important;
+  }
+}

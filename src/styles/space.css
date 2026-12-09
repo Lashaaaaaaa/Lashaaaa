@@ -1,0 +1,310 @@
+/* ============================================================
+   Chapter 00 — orbit, and the zoom to the place
+   ============================================================ */
+
+.space {
+  position: relative;
+  height: 360vh;
+  background: var(--void);
+}
+
+.space__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.space__sky {
+  position: absolute;
+  inset: 0;
+  background-color: #04050a;
+  background-image:
+    var(--noise),
+    radial-gradient(130% 100% at 74% 14%, #1a1533 0%, rgba(8, 9, 18, 0) 58%),
+    radial-gradient(90% 80% at 16% 84%, #221020 0%, rgba(8, 9, 18, 0) 62%),
+    radial-gradient(70% 60% at 50% 48%, #0a1424 0%, #04050a 72%);
+  background-size: 128px 128px, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.space__nebula {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(38% 30% at 70% 28%, rgba(124, 92, 208, 0.18), transparent 70%),
+    radial-gradient(44% 36% at 28% 62%, rgba(206, 96, 124, 0.12), transparent 72%),
+    radial-gradient(30% 26% at 52% 82%, rgba(72, 132, 210, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.globe {
+  position: absolute;
+  inset: 0;
+}
+
+.globe__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.globe__pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.globe__pin-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.globe__pin-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff4e4;
+  box-shadow:
+    0 0 10px 5px rgba(255, 176, 118, 0.8),
+    0 0 38px 16px rgba(255, 122, 82, 0.35);
+}
+
+.globe__pin-ring {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 206, 168, 0.6);
+  animation: pinPulse 2.8s ease-out infinite;
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.globe__pin-card {
+  position: absolute;
+  left: 32px;
+  top: -48px;
+  width: min(272px, 68vw);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 16px 14px;
+  border-radius: 2px;
+  background: rgba(246, 238, 226, 0.97);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5);
+}
+
+.globe__pin-card::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: calc(50% - 0.5px);
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 210, 175, 0.55);
+}
+
+.globe__pin-kicker {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.globe__pin-card strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.globe__pin-meta {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(23, 19, 16, 0.5);
+}
+
+.space__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(78% 68% at 50% 46%, rgba(2, 3, 8, 0) 42%, rgba(2, 3, 8, 0.55) 100%),
+    linear-gradient(180deg, rgba(2, 3, 8, 0.5) 0%, rgba(2, 3, 8, 0) 22%, rgba(2, 3, 8, 0) 62%, rgba(2, 3, 8, 0.82) 100%);
+}
+
+.space__chrome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 34px) var(--pad);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(240, 235, 226, 0.44);
+}
+
+.space__copy {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(96px, 15vh, 150px);
+  z-index: 3;
+  max-width: min(640px, 82vw);
+  will-change: opacity, transform;
+}
+
+.space__kicker {
+  margin-bottom: 18px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(240, 235, 226, 0.5);
+}
+
+.space__line {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.1vw, 43px);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: #f5eee4;
+}
+
+.space__line em {
+  font-style: italic;
+  color: #f2bda8;
+}
+
+.space__coords {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: rgba(240, 235, 226, 0.5);
+}
+
+.space__coords-rule {
+  width: 46px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.space__hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 4vh, 38px);
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(240, 235, 226, 0.5);
+}
+
+.space__hint-line {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.7));
+  animation: hintDrift 2.6s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes hintDrift {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.space__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+  background: radial-gradient(58% 58% at 50% 50%, #fdf8f0 0%, var(--paper) 58%, var(--paper) 100%);
+}
+
+@media (max-width: 760px) {
+  .space {
+    height: 300vh;
+  }
+
+  .space__copy {
+    bottom: clamp(88px, 13vh, 130px);
+    max-width: 88vw;
+  }
+
+  .space__line {
+    font-size: clamp(21px, 6vw, 30px);
+  }
+
+  .globe__pin-card {
+    left: 50%;
+    top: 26px;
+    transform: translateX(-50%);
+    width: min(268px, 74vw);
+  }
+
+  .globe__pin-card::before {
+    left: 50%;
+    top: -26px;
+    width: 1px;
+    height: 26px;
+  }
+
+  .space__chrome span:last-child {
+    display: none;
+  }
+}
